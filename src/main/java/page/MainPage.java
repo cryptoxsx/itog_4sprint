@@ -9,16 +9,25 @@ import org.openqa.selenium.JavascriptExecutor;
 
 public class MainPage extends BasePage {
     // Кнопка для оформления заказа в header
-    private final By orderButtonTop = By.xpath("//button[@class='Button_Button__ra12g']");
+    private final By orderButtonHeader = By.xpath("//button[@class='Button_Button__ra12g']");
     // Кнопка для оформления заказа в body
-    private final By orderButtonBottom = By.xpath("//button[contains(@class, 'Button_Button__ra12g Button_Middle__1CSJM') and text()='Заказать']");
+    private final By orderButtonBody = By.xpath("//button[contains(@class, 'Button_Button__ra12g Button_Middle__1CSJM') and text()='Заказать']");
 
     public MainPage(WebDriver driver) {
         super(driver);
     }
 
-    public OrderPage clickOrderTop() {
-        driver.findElement(orderButtonTop).click();
+    public OrderPage clickOrderHeader() {
+        driver.findElement(orderButtonHeader).click();
+        return new OrderPage(driver);
+    }
+
+    public OrderPage clickOrderBody() {
+        WebElement orderButtonBodyElement = driver.findElement(orderButtonBody);
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        wait.until(ExpectedConditions.elementToBeClickable(orderButtonBodyElement));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", orderButtonBodyElement);
+        orderButtonBodyElement.click();
         return new OrderPage(driver);
     }
 
